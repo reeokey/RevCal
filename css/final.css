@@ -57,3 +57,18 @@ body.mini .nav-item .nav-icon{margin:0}
 body.mini .brand>.collapse{flex:none;width:40px;rotate:none}
 body.mini .collapse svg{rotate:180deg}
 }
+.app-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.app-actions button {
+  padding: 12px 22px;
+  border: 1px solid #cdb06a;
+  border-radius: 30px;
+  background: none;
+  color: #e3cb8d;
+}
+.app-actions small { flex-basis: 100%; text-align: center; }
