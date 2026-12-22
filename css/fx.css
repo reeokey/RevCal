@@ -1,0 +1,35 @@
+:root,body{--gold:#96762f;--page:#f6f2e9;--surface:#fffdf8;--line:#e6ddc8;--text:#1b1a1f;--muted:#7a7264;--green:#96762f;--green-dark:#7d6127;--green-soft:rgba(150,118,47,.12)}
+body.dark{--gold:#cdb06a;--page:#0a0a0c;--surface:#141316;--line:#2e2a22;--text:#f3ede0;--muted:#a39a87;--green:#cdb06a;--green-dark:#e3cb8d;--green-soft:rgba(205,176,106,.1)}
+body{background:radial-gradient(1100px 600px at 90% -10%,rgba(205,176,106,.14),transparent),var(--page);background-attachment:fixed}
+.ambient{display:none}
+h1,h2,h3,.brand strong,.stat b,.hero b{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+h2{font-size:30px}h3{font-size:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.08);transition:translate .35s,border-color .35s}
+.panel:hover{translate:0 -3px;border-color:var(--gold)}.calculator-panel:hover{translate:none}
+.view.active .panel,.view.active .intro-row{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.view.active .panel:nth-child(2n){animation-delay:.08s}.view.active .panel:nth-child(3n){animation-delay:.16s}
+.brand-mark{background:#0f0e11;border:1px solid var(--gold);border-radius:12px;position:relative;box-shadow:inset 0 0 0 3px #0f0e11,inset 0 0 0 4px #cdb06a66}
+.brand-mark svg{stroke:#e3cb8d;stroke-width:1.6}
+.brand strong{font-size:26px;color:var(--gold)}
+.nav-item{animation:slide .4s backwards}.nav-item:hover{translate:5px;color:var(--gold)}
+@keyframes slide{from{opacity:0;translate:-18px}}
+.nav-item.active{background:var(--green-soft);color:var(--gold);box-shadow:inset 3px 0 var(--gold)}
+.primary-button,.key-equals{background:linear-gradient(110deg,#b8964b,#ecd9a3,#b8964b);background-size:200%;color:#17140c;border:0;box-shadow:none;transition:background-position .6s}
+.primary-button:hover,.key-equals:hover{background-position:100%}
+.key:hover{border-color:var(--gold)}
+.stat{--c:var(--gold)!important}.stat span,.cat span{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.nav-item:hover svg.ic,.cat:hover svg.ic,.stat:hover svg.ic{animation:tilt .6s}
+@keyframes tilt{40%{transform:rotate(-10deg) scale(1.2)}}
+.intro-row,.hero{position:relative;overflow:hidden;padding:28px;border-radius:14px;border:1px solid #cdb06a66;background:linear-gradient(120deg,#0e0d10,#1d1a14);color:#f3ede0}
+.intro-row h2,.intro-row p,.hero h2{color:#f3ede0;margin:0}.hero b{font-size:44px;color:#e3cb8d}
+.intro-row::after,.hero::after{content:"∑  π  √";position:absolute;right:24px;top:50%;translate:0 -50%;font:48px Georgia,serif;color:#cdb06a;opacity:.3;white-space:pre}
+.hero{grid-column:1/-1}
+.cats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat{display:grid;gap:8px;justify-items:start;padding:16px;text-align:left;color:var(--text)}
+.cat span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%}.cat small{color:var(--muted)}
+.info{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.info summary{cursor:pointer;color:var(--gold);font-weight:600}.info p{color:var(--muted);line-height:1.7}
+.info button{margin:0 8px 4px 0;padding:8px 14px;border-radius:30px;border:1px solid var(--gold);background:none;color:var(--gold)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+canvas{width:100%;border:1px solid var(--line);border-radius:10px}
+.scroll{max-height:260px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:right}

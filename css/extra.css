@@ -1,0 +1,20 @@
+.health-grid,.rc .health-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;align-items:stretch}
+.health-grid>.tool-panel{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;margin:0}
+.health-grid .metric-result{margin-top:auto}
+.dg>.full{grid-column:1/-1}
+.chart-scroll{overflow-x:auto}.chart-scroll>div{min-width:640px}.axis{display:flex;font-size:10px;color:var(--muted);text-align:center}.axis span{flex:1;overflow:hidden}
+.log p{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.log small{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.lib-card button,.tip button,.ghost2{border:1px solid var(--gold);background:none;color:var(--gold);border-radius:30px;padding:8px 14px}
+.type{font-size:18px;color:#e3cb8d;min-height:1.6em;position:relative}.type span{border-right:2px solid;padding-right:2px}
+.lib,.rate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;margin-top:18px}
+.lib-head{grid-column:1/-1;margin:12px 0 0}.lib-card,.box{display:flex;flex-direction:column;gap:10px;padding:20px;min-width:0}
+.lib-top{display:flex;gap:12px;align-items:center}.lib-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#f1e0ab,#b8964b);color:#17140c}
+.lib-card p{color:var(--muted);line-height:1.6;margin:0}.lib-card code{background:var(--green-soft);padding:10px;border-radius:8px;white-space:normal}.lib-card button{margin-top:auto}
+.stars button{border:0;background:none;font-size:38px;color:var(--line);filter:brightness(.8);transition:scale .2s}.stars button:hover{scale:1.2}.stars button.on,.gold{color:#d8b45a;filter:none}
+.box input,.box select,.box textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:32px;padding:28px 24px;border-radius:14px;background:#0e0d10;border:1px solid #cdb06a66;color:#cfc6b3}
+.foot strong{font:700 30px "Cormorant Garamond",serif;color:#e3cb8d}.foot nav{display:grid;justify-items:start;gap:6px}.foot nav button{border:0;background:none;color:inherit;padding:2px 0}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.soc button{width:44px;height:44px;border-radius:50%;border:1px solid #cdb06a;background:none;color:#e3cb8d;display:grid;place-items:center}.soc button:hover{background:#cdb06a;color:#17140c}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tip{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;font-size:13px}
+@media print{.foot{display:none}}
