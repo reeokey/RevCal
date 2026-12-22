@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <title>RevCal – Kalkulator Online Gratis</title>
+  <meta name="description" content="RevCal: kalkulator online gratis untuk keuangan, kesehatan, teknik, waktu, dan kebutuhan sehari-hari, lengkap dengan rumusnya.">
+  <meta property="og:title" content="RevCal – Kalkulator Online Gratis">
+  <meta property="og:description" content="Hitung cicilan, kebutuhan semen, BMI, dan banyak lagi.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/revcal.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/final.css">
+</head>
+<body>
+  <!-- Lapisan dekoratif latar belakang aplikasi -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar navigasi utama -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">RC</div>
+        <div><strong>RevCal</strong><span>Semua hitungan</span></div>
+      </div>
+
+      <div class="sidebar-label">MENU UTAMA</div>
+      <nav class="navigation" aria-label="Navigasi kalkulator">
+        <button class="nav-item active" data-view="basic"><span class="nav-icon">⌗</span><span>Kalkulator</span></button>
+        <button class="nav-item" data-view="scientific"><span class="nav-icon">∑</span><span>Ilmiah</span></button>
+        <button class="nav-item" data-view="converter"><span class="nav-icon">⇄</span><span>Konversi Satuan</span></button>
+        <button class="nav-item" data-view="health"><span class="nav-icon">♡</span><span>Kesehatan</span></button>
+        <button class="nav-item" data-view="time"><span class="nav-icon">◷</span><span>Waktu & Tanggal</span></button>
+        <button class="nav-item" data-view="finance"><span class="nav-icon">＄</span><span>Keuangan</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <strong>Hitung lebih mudah</strong>
+          <p>Satu tempat untuk berbagai kebutuhan perhitungan.</p>
+        </div>
+        <div class="sidebar-footer">RevCal <span>v2.0.0</span></div>
+      </div>
+    </aside>
+
+    <!-- Area konten utama -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
+          <div><p class="eyebrow">TOOLS & PRODUCTIVITY</p><h1 id="pageTitle">Kalkulator</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-date" id="todayLabel"></span>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Ganti tema">☾</button>
+        </div>
+      </header>
+
+      <!-- View kalkulator biasa -->
+      <section class="view active" id="view-basic">
+        <div class="intro-row">
+          <div><h2>Kalkulator standar</h2><p>Masukkan angka menggunakan tombol atau keyboard perangkat.</p></div>
+          <span class="status-pill"><i></i> Siap digunakan</span>
+        </div>
+        <div class="calculator-layout">
+          <section class="panel calculator-panel">
+            <div class="calculator-topline"><span>STANDARD MODE</span><button class="text-button" id="clearHistory">Hapus riwayat</button></div>
+            <div class="display" aria-live="polite">
+              <div class="expression" id="expression">0</div>
+              <div class="result" id="result">0</div>
+            </div>
+            <div class="keypad" id="basicKeypad">
+              <button class="key key-function" data-action="clear">AC</button>
+              <button class="key key-function" data-action="delete">⌫</button>
+              <button class="key key-function" data-value="%">%</button>
+              <button class="key key-operator" data-value="÷">÷</button>
+              <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key key-operator" data-value="×">×</button>
+              <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key key-operator" data-value="−">−</button>
+              <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key key-operator" data-value="+">+</button>
+              <button class="key key-function" data-value="(">(</button><button class="key" data-value="0">0</button><button class="key" data-value=".">,</button><button class="key key-equals" data-action="equals">=</button>
+            </div>
+            <p class="keyboard-hint">Tips: gunakan angka, + − * /, Enter untuk hasil, dan Backspace untuk menghapus.</p>
+          </section>
+          <aside class="panel history-panel">
+            <div class="panel-heading"><div><span class="eyebrow">AKTIVITAS</span><h3>Riwayat hitung</h3></div><span class="history-count" id="historyCount">0</span></div>
+            <div class="history-list" id="historyList"><div class="empty-state"><span>◴</span><p>Belum ada perhitungan.</p></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- View kalkulator ilmiah -->
+      <section class="view" id="view-scientific">
+        <div class="intro-row"><div><h2>Kalkulator ilmiah</h2><p>Fungsi matematika tambahan untuk kebutuhan belajar dan perhitungan.</p></div></div>
+        <div class="scientific-layout">
+          <section class="panel calculator-panel">
+            <div class="calculator-topline"><span>SCIENTIFIC MODE</span><span class="mini-label">DEG</span></div>
+            <div class="display"><div class="expression" id="sciExpression">0</div><div class="result" id="sciResult">0</div></div>
+            <div class="keypad scientific-keypad" id="scientificKeypad">
+              <button class="key key-function" data-sci="sin(">sin</button><button class="key key-function" data-sci="cos(">cos</button><button class="key key-function" data-sci="tan(">tan</button><button class="key key-function" data-sci="sqrt(">√</button><button class="key key-function" data-sci="^">xʸ</button>
+              <button class="key key-function" data-sci="log(">log</button><button class="key key-function" data-sci="ln(">ln</button><button class="key key-function" data-sci="π">π</button><button class="key key-function" data-sci="e">e</button><button class="key key-function" data-sci="!">n!</button>
+              <button class="key key-function" data-sci="(">(</button><button class="key key-function" data-sci=")">)</button><button class="key key-function" data-sci="abs(">abs</button><button class="key key-function" data-sci="%">%</button><button class="key key-function" data-sci="delete">⌫</button>
+              <button class="key" data-sci="7">7</button><button class="key" data-sci="8">8</button><button class="key" data-sci="9">9</button><button class="key key-operator" data-sci="÷">÷</button><button class="key key-function" data-sci="clear">AC</button>
+              <button class="key" data-sci="4">4</button><button class="key" data-sci="5">5</button><button class="key" data-sci="6">6</button><button class="key key-operator" data-sci="×">×</button><button class="key key-operator" data-sci="−">−</button>
+              <button class="key" data-sci="1">1</button><button class="key" data-sci="2">2</button><button class="key" data-sci="3">3</button><button class="key key-operator" data-sci="+">+</button><button class="key key-equals" data-sci="equals">=</button>
+              <button class="key" data-sci="0">0</button><button class="key" data-sci=".">,</button><button class="key key-function" data-sci="Ans">Ans</button><button class="key key-function" data-sci="^2">x²</button><button class="key key-function" data-sci="1/">1/x</button>
+            </div>
+          </section>
+          <aside class="panel info-panel"><span class="info-symbol">∑</span><h3>Catatan fungsi</h3><p>Sin, cos, dan tan menggunakan derajat (DEG). Log adalah logaritma basis 10, sedangkan ln adalah logaritma natural.</p><div class="formula-list"><div><b>√x</b><span>Akar kuadrat</span></div><div><b>xʸ</b><span>Pangkat</span></div><div><b>n!</b><span>Faktorial</span></div><div><b>|x|</b><span>Nilai absolut</span></div></div></aside>
+        </div>
+      </section>
+
+      <!-- View konversi satuan -->
+      <section class="view" id="view-converter">
+        <div class="intro-row"><div><h2>Konversi satuan</h2><p>Ubah nilai dari satu satuan ke satuan lainnya secara langsung.</p></div></div>
+        <div class="panel tool-panel">
+          <div class="field-group"><label for="conversionType">Kategori konversi</label><select id="conversionType"></select></div>
+          <div class="conversion-grid">
+            <div class="field-group"><label for="conversionInput">Nilai yang dikonversi</label><input id="conversionInput" type="number" value="1" step="any"></div>
+            <div class="field-group"><label for="fromUnit">Dari satuan</label><select id="fromUnit"></select></div>
+            <div class="swap-wrap"><button class="icon-button" id="swapUnits" aria-label="Tukar satuan">⇄</button></div>
+            <div class="field-group"><label for="toUnit">Ke satuan</label><select id="toUnit"></select></div>
+          </div>
+          <div class="conversion-result"><span>HASIL KONVERSI</span><strong id="conversionResult">1</strong><small id="conversionDetail">1 Meter = 1 Meter</small></div>
+        </div>
+      </section>
+
+      <!-- View kesehatan -->
+      <section class="view" id="view-health">
+        <div class="intro-row"><div><h2>Kalkulator kesehatan</h2><p>Alat bantu estimasi sederhana. Hasil bukan diagnosis medis.</p></div></div>
+        <div class="health-grid">
+          <section class="panel tool-panel">
+            <div class="tool-title"><span class="tool-icon">♡</span><div><h3>Body Mass Index (BMI)</h3><p>Indeks massa tubuh berdasarkan berat dan tinggi.</p></div></div>
+            <div class="two-fields"><div class="field-group"><label for="bmiWeight">Berat badan (kg)</label><input id="bmiWeight" type="number" min="1" step="0.1" value="65"></div><div class="field-group"><label for="bmiHeight">Tinggi badan (cm)</label><input id="bmiHeight" type="number" min="1" step="0.1" value="170"></div></div>
+            <button class="primary-button" id="calculateBmi">Hitung BMI</button>
+            <div class="metric-result"><strong id="bmiValue">22.49</strong><span id="bmiCategory">Normal</span><p id="bmiAdvice">Rentang BMI umum dewasa: 18,5–24,9.</p></div>
+          </section>
+          <section class="panel tool-panel">
+            <div class="tool-title"><span class="tool-icon">⚡</span><div><h3>Estimasi BMR</h3><p>Perkiraan energi dasar harian (Mifflin-St Jeor).</p></div></div>
+            <div class="field-group"><label for="bmrSex">Rumus biologis</label><select id="bmrSex"><option value="male">Pria</option><option value="female">Wanita</option></select></div>
+            <div class="three-fields"><div class="field-group"><label for="bmrAge">Usia</label><input id="bmrAge" type="number" value="25" min="1"></div><div class="field-group"><label for="bmrWeight">Berat (kg)</label><input id="bmrWeight" type="number" value="65" min="1" step="0.1"></div><div class="field-group"><label for="bmrHeight">Tinggi (cm)</label><input id="bmrHeight" type="number" value="170" min="1" step="0.1"></div></div>
+            <button class="primary-button" id="calculateBmr">Hitung BMR</button>
+            <div class="metric-result"><strong id="bmrValue">1.586</strong><span>kkal / hari</span><p>Estimasi kebutuhan energi saat tubuh beristirahat.</p></div>
+          </section>
+          <section class="panel tool-panel full-span">
+            <div class="tool-title"><span class="tool-icon">⌁</span><div><h3>Berat badan referensi</h3><p>Perkiraan rentang berat berdasarkan rentang BMI dewasa umum.</p></div></div>
+            <div class="two-fields"><div class="field-group"><label for="idealHeight">Tinggi badan (cm)</label><input id="idealHeight" type="number" value="170" min="1"></div><div class="field-group"><label>Rentang BMI</label><input value="18,5 – 24,9" disabled></div></div>
+            <button class="primary-button" id="calculateIdeal">Hitung rentang</button>
+            <div class="metric-result inline-result"><strong id="idealValue">53,5 – 72,0 kg</strong><span>Rentang estimasi</span></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- View waktu dan tanggal -->
+      <section class="view" id="view-time">
+        <div class="intro-row"><div><h2>Waktu & tanggal</h2><p>Hitung durasi, selisih tanggal, dan usia secara praktis.</p></div></div>
+        <div class="health-grid">
+          <section class="panel tool-panel"><div class="tool-title"><span class="tool-icon">◷</span><div><h3>Kalkulator durasi waktu</h3><p>Hitung selisih antara dua jam.</p></div></div>
+            <div class="two-fields"><div class="field-group"><label for="startTime">Waktu mulai</label><input type="time" id="startTime" value="08:00"></div><div class="field-group"><label for="endTime">Waktu selesai</label><input type="time" id="endTime" value="17:30"></div></div>
+            <label class="check-line"><input type="checkbox" id="nextDay"> Waktu selesai pada hari berikutnya</label><button class="primary-button" id="calculateDuration">Hitung durasi</button>
+            <div class="metric-result"><strong id="durationValue">9 jam 30 menit</strong><span>Durasi</span></div>
+          </section>
+          <section class="panel tool-panel"><div class="tool-title"><span class="tool-icon">▦</span><div><h3>Selisih tanggal</h3><p>Jumlah hari di antara dua tanggal.</p></div></div>
+            <div class="two-fields"><div class="field-group"><label for="dateStart">Tanggal awal</label><input type="date" id="dateStart"></div><div class="field-group"><label for="dateEnd">Tanggal akhir</label><input type="date" id="dateEnd"></div></div>
+            <button class="primary-button" id="calculateDateDiff">Hitung selisih</button><div class="metric-result"><strong id="dateDiffValue">0 hari</strong><span>Selisih tanggal</span></div>
+          </section>
+          <section class="panel tool-panel full-span"><div class="tool-title"><span class="tool-icon">♧</span><div><h3>Kalkulator umur</h3><p>Hitung usia berdasarkan tanggal lahir.</p></div></div>
+            <div class="two-fields"><div class="field-group"><label for="birthDate">Tanggal lahir</label><input type="date" id="birthDate"></div><div class="field-group"><label>Perhitungan sampai</label><input id="ageAsOf" disabled value="Hari ini"></div></div>
+            <button class="primary-button" id="calculateAge">Hitung umur</button><div class="metric-result"><strong id="ageValue">—</strong><span>Usia</span></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- View keuangan -->
+      <section class="view" id="view-finance">
+        <div class="intro-row"><div><h2>Kalkulator keuangan</h2><p>Simulasi bunga majemuk dan cicilan pinjaman sederhana.</p></div></div>
+        <div class="health-grid">
+          <section class="panel tool-panel"><div class="tool-title"><span class="tool-icon">↗</span><div><h3>Bunga majemuk</h3><p>Estimasi nilai akhir tabungan atau investasi.</p></div></div>
+            <div class="field-group"><label for="principal">Modal awal (Rp)</label><input id="principal" type="number" value="10000000" min="0"></div>
+            <div class="two-fields"><div class="field-group"><label for="interestRate">Bunga per tahun (%)</label><input id="interestRate" type="number" value="5" step="0.1"></div><div class="field-group"><label for="years">Jangka waktu (tahun)</label><input id="years" type="number" value="5" min="0" step="1"></div></div>
+            <div class="field-group"><label for="compoundFreq">Frekuensi penggandaan</label><select id="compoundFreq"><option value="1">Tahunan</option><option value="2">Semesteran</option><option value="4">Kuartalan</option><option value="12" selected>Bulanan</option><option value="365">Harian</option></select></div>
+            <button class="primary-button" id="calculateCompound">Hitung nilai akhir</button><div class="metric-result"><strong id="compoundValue">Rp 12.833.586</strong><span>Estimasi nilai akhir</span><p id="compoundGain">Pertumbuhan Rp 2.833.586</p></div>
+          </section>
+          <section class="panel tool-panel"><div class="tool-title"><span class="tool-icon">⌂</span><div><h3>Simulasi cicilan</h3><p>Estimasi angsuran bulanan metode bunga tetap/anuitas.</p></div></div>
+            <div class="field-group"><label for="loanAmount">Pokok pinjaman (Rp)</label><input id="loanAmount" type="number" value="50000000" min="0"></div>
+            <div class="two-fields"><div class="field-group"><label for="loanRate">Bunga tahunan (%)</label><input id="loanRate" type="number" value="8" step="0.1"></div><div class="field-group"><label for="loanYears">Tenor (tahun)</label><input id="loanYears" type="number" value="5" min="1"></div></div>
+            <button class="primary-button" id="calculateLoan">Hitung cicilan</button><div class="metric-result"><strong id="loanValue">Rp 1.013.820</strong><span>Estimasi cicilan / bulan</span><p id="loanTotal">Total pembayaran akan ditampilkan di sini.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/revcal.js"></script>
+  <script src="js/dash.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/lux.js"></script>
+  <script src="js/pro.js"></script>
+  <script src="js/welcome.js"></script>
+  <script src="js/extra.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/final.js"></script>
+</body>
+</html>
