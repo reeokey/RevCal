@@ -12,3 +12,6 @@
 .sg table { width: 100%; border-collapse: collapse; }
 .sg th, .sg td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; min-width: 110px; }
 .sg-item > button:first-child { flex: 1; text-align: left; }
+
+.sg-explain { white-space: pre-wrap; }
+.sg-next { display: block; margin: 6px 0; text-align: left; }
