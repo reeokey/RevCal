@@ -1,7 +1,7 @@
 // Cloudflare Worker. Simpan secret GEMINI_API_KEY di pengaturan Worker.
 const ORIGIN = "https://reeokey.github.io";
 // Dicoba berurutan: jika kuota model pertama habis, pakai cadangan.
-const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
 const hits = new Map();
 const SYSTEM = `Kamu asisten RevCal untuk matematika, keuangan, bisnis, data, dan Excel. Jawab dalam bahasa pengguna.
 Untuk soal rumit, hitung dengan teliti dan tulis langkah bernomor di explanation. Jika data penting kurang, tanyakan dulu (type text), jangan mengarang angka.
@@ -30,7 +30,7 @@ export default {
       const body = JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [...past, { role: "user", parts: [{ text: command }] }],
-        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 8192 },
+        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 8192, thinkingConfig: { thinkingLevel: "low" } },
       });
       let status = 502;
       for (const model of MODELS) {
