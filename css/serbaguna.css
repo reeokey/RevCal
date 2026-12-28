@@ -1,0 +1,14 @@
+.sg { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; padding: 20px; min-width: 0; }
+.sg[hidden], .sg [hidden] { display: none; }
+.sg textarea, .sg input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.sg label { display: block; line-height: 1.6; }
+.sg-head, .sg-row, .sg-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sg-head small { flex: 1; color: var(--muted); }
+.sg button:not(.primary-button) { padding: 9px 14px; border: 1px solid var(--gold); border-radius: 30px; background: none; color: var(--gold); }
+.sg .primary-button { width: auto; margin: 0; padding: 11px 26px; }
+.sg strong { font-size: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sg code { padding: 14px; border-radius: 10px; background: var(--green-soft); font-size: 17px; overflow-x: auto; }
+.sg-scroll { overflow-x: auto; }
+.sg table { width: 100%; border-collapse: collapse; }
+.sg th, .sg td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; min-width: 110px; }
+.sg-item > button:first-child { flex: 1; text-align: left; }
