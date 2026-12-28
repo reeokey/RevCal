@@ -1,5 +1,5 @@
 // Naikkan angka versi setiap kali ada update
-const CACHE = "revcal-v2";
+const CACHE = "revcal-v3";
 const FILES = [
   "./",
   "./css/serbaguna.css",
