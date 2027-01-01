@@ -120,33 +120,15 @@ function render(r) {
   else if (r.type === "chart") { need(Array.isArray(r.values), "Data grafik tidak valid."); chart(r); }
   else if (r.type === "tool") profit();
   else el(r.type === "formula" ? "code" : "strong", `${r.result ?? ""} ${r.unit ?? ""}`);
-  if (r.explanation) el("p", r.explanation).className = "sg-explain";
-  if (Array.isArray(r.suggestions)) r.suggestions.slice(0, 3).forEach(q => button(String(q), () => { if (!busy) { input.value = q; run(); } }, box).className = "sg-next");
+  if (r.explanation) el("p", r.explanation);
   if (!["error", "table", "chart", "tool"].includes(r.type)) { const b = button("Salin hasil", () => copy(String(r.result), b)); }
 }
-let busy = false, chat = [];
-function loading() {
-  box.hidden = false; box.textContent = "";
-  const wrap = el("div", ""); wrap.className = "sg-loading";
-  el("span", "", wrap).className = "sg-spin"; el("span", "AI sedang berpikir", wrap).className = "sg-dots";
-  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
+let busy = false;
 async function run() {
-  const cmd = input.value.trim(); if (!cmd || busy) return;
-  if (/^(buka |ke )?(pengaturan|setting|settings)( serba ?guna| ai)?$/i.test(cmd)) {
-    $("sgSettings").hidden = false; input.value = "";
-    $("sgSettings").scrollIntoView({ behavior: "smooth", block: "center" }); $("sgConsent").focus({ preventScroll: true }); return;
-  }
-  busy = true; $("sgStatus").textContent = "Memproses…";
+  const cmd = input.value.trim(); if (!cmd || busy) return; busy = true; $("sgStatus").textContent = "Memproses…";
   try {
-    const ai = SG_ENDPOINT && $("sgConsent").checked;
-    // Pertanyaan rumit atau lanjutan langsung ke AI; sisanya coba di perangkat dulu
-    const complex = ai && !/^(huruf|hitung (jumlah )?(kata|karakter)|rapikan|urutkan teks)/i.test(cmd) &&
-      (cmd.length > 90 || /\b(mengapa|kenapa|bagaimana|jelaskan|bandingkan|saran|strategi|jika|kalau|misalkan)\b/i.test(cmd));
-    let r = null;
-    if (!complex) try { r = local(cmd); } catch (e) { if (!ai) throw e; }
-    if (!r) { need($("sgConsent").checked || !SG_ENDPOINT, "Perintah ini butuh AI. Aktifkan izin di Pengaturan dulu."); loading(); r = await sgAskAI(cmd, chat);
-      chat = [...chat, { role: "user", text: cmd }, { role: "model", text: JSON.stringify(r) }].slice(-6); }
+    let r = local(cmd);
+    if (!r) { need($("sgConsent").checked || !SG_ENDPOINT, "Perintah ini butuh AI. Aktifkan izin di Pengaturan dulu."); r = await sgAskAI(cmd); }
     render(r);
     if (r.type !== "error") { history_ = [{ cmd, r, t: new Date().toLocaleString("id-ID") }, ...history_].slice(0, 30); save("revcalSerba", history_); list(); }
   } catch (e) { render({ type: "error", title: "Tidak bisa diproses", result: e.message }); }
@@ -164,7 +146,7 @@ view.addEventListener("click", e => {
   const b = e.target.closest("[data-do],[data-q]"); if (!b) return;
   if (b.dataset.q) { input.value = QUICK[b.dataset.q][1]; return run(); }
   ({ run, history: () => $("sgHistory").hidden = !$("sgHistory").hidden, settings: () => $("sgSettings").hidden = !$("sgSettings").hidden,
-    copyIn: () => copy(input.value, b), clear: () => { input.value = ""; input.focus(); }, reset: () => { chat = []; input.value = ""; box.hidden = true; },
+    copyIn: () => copy(input.value, b), clear: () => { input.value = ""; input.focus(); }, reset: () => { input.value = ""; box.hidden = true; },
     wipe: () => { if (b.dataset.sure) { history_ = []; save("revcalSerba", []); list(); delete b.dataset.sure; b.textContent = "Hapus semua"; } else { b.dataset.sure = 1; b.textContent = "Tekan lagi untuk menghapus"; } } })[b.dataset.do]?.();
 });
 input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); run(); } else e.stopPropagation(); });
