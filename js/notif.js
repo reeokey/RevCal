@@ -1,8 +1,12 @@
 "use strict";
-// Setiap ada update: ganti VERSI dan isi BARU, lalu naikkan CACHE di sw.js
+// Setiap ada update: tambah baris di RIWAYAT, lalu naikkan CACHE di sw.js
 (() => {
-  const VERSI = "1.1";
-  const BARU = ["Notifikasi saat pindah menu", "Pemberitahuan update dan menu baru", "Animasi loading AI"];
+  // Yang terbaru ditaruh paling atas
+  const RIWAYAT = [
+    { versi: "1.2", tanggal: "1 Januari 2027", isi: ["Animasi pembuka hitam emas", "Riwayat update beserta tanggal"] },
+    { versi: "1.1", tanggal: "1 Januari 2027", isi: ["Notifikasi saat pindah menu", "Pemberitahuan update dan menu baru", "Animasi loading AI"] },
+  ];
+  const VERSI = RIWAYAT[0].versi, BARU = RIWAYAT[0].isi;
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const make = (tag, text, parent) => { const e = parent.appendChild(document.createElement(tag)); e.textContent = text; return e; };
@@ -13,7 +17,22 @@ padding:12px 16px;border-radius:14px;background:#17161a;color:#f3e2b0;border:1px
 .rc-card{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .rc-card ul{margin:8px 0;padding-left:18px}
 .rc-card button{padding:8px 16px;border:0;border-radius:10px;background:#d9bd74;color:#17161a;font-weight:700}
+.rc-splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#2b2416,#0c0b0e 70%);transition:opacity .6s}
+.rc-splash i{width:110px;height:110px;border-radius:50%;background:conic-gradient(transparent,#8a6d2f,#f6e3a8);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);animation:rc-spin 1.1s linear infinite}
+.rc-splash div{font:600 40px serif;letter-spacing:6px;background:linear-gradient(100deg,#8a6d2f 30%,#fff3c4 50%,#8a6d2f 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rc-shine 1.8s linear infinite}
+@keyframes rc-shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.rc-bell{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9000;width:46px;height:46px;border-radius:50%;border:1px solid #a1843f;background:#17161a;font-size:20px}
+.rc-history{max-height:60vh;overflow:auto}
+@keyframes rc-spin{to{transform:rotate(360deg)}}
 @keyframes rc-in{from{opacity:0;margin-top:-8px}}`, document.head);
+
+  // Layar loading, sekali setiap web dibuka
+  let opened; try { opened = sessionStorage.getItem("rc-open"); sessionStorage.setItem("rc-open", "1"); } catch {}
+  if (!opened) {
+    const splash = make("div", "", document.body); splash.className = "rc-splash";
+    make("i", "", splash); make("div", "RevCal", splash);
+    setTimeout(() => { splash.style.opacity = "0"; setTimeout(() => splash.remove(), 600); }, 2000);
+  }
 
   let toast, timer;
   function notify(text) {
@@ -29,6 +48,18 @@ padding:12px 16px;border-radius:14px;background:#17161a;color:#f3e2b0;border:1px
     const ul = make("ul", "", card); items.forEach(i => make("li", i, ul));
     make("button", label, card).onclick = () => { card.remove(); action?.(); };
   }
+
+  // Tombol lonceng: riwayat update
+  const bell = make("button", "🔔", document.body); bell.className = "rc-bell"; bell.setAttribute("aria-label", "Riwayat update");
+  bell.onclick = () => {
+    popup("Riwayat update", [], "Tutup");
+    card.classList.add("rc-history");
+    RIWAYAT.forEach(r => {
+      const box = card.insertBefore(document.createElement("div"), card.lastChild);
+      make("p", `Versi ${r.versi} · ${r.tanggal}`, box);
+      const ul = make("ul", "", box); r.isi.forEach(i => make("li", i, ul));
+    });
+  };
 
   // Pindah menu: pantau halaman mana yang aktif
   const active = () => document.querySelector(".view.active");
@@ -48,7 +79,7 @@ padding:12px 16px;border-radius:14px;background:#17161a;color:#f3e2b0;border:1px
   const added = Array.isArray(old) ? menus.filter(m => !old.includes(m))
     .map(m => "Menu baru: " + document.querySelector(`.nav-item[data-view="${m}"]`).textContent.trim()) : [];
   if (read("rc-versi") !== VERSI || added.length)
-    popup(`Yang baru di RevCal ${VERSI}`, [...added, ...BARU], "Oke", () => { save("rc-versi", VERSI); save("rc-menus", JSON.stringify(menus)); });
+    popup(`Yang baru di RevCal ${VERSI} (${RIWAYAT[0].tanggal})`, [...added, ...BARU], "Oke", () => { save("rc-versi", VERSI); save("rc-menus", JSON.stringify(menus)); });
   else save("rc-menus", JSON.stringify(menus));
 
   // Kode baru diunggah saat web sedang terbuka
