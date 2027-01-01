@@ -24,44 +24,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0f0e11">
-  <style>
-    #splash{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 42%,#2a2213,#0b0a0c 62%);color:#e3cb8d;transition:opacity .7s,visibility .7s;animation:sp-safe 0s 6s forwards}
-    #splash.done{opacity:0;visibility:hidden}
-    .sp-ring{position:relative;display:grid;place-items:center;width:150px;height:150px}
-    .sp-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 20%,#8a6f2e,#f7e7b5,transparent 85%);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);animation:sp-spin 1.6s linear infinite}
-    .sp-ring svg{width:74px;height:74px;fill:none;stroke:#e9d395;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px #cdb06a99)}
-    .sp-ring path{stroke-dasharray:80;stroke-dashoffset:80;animation:sp-draw 1.3s .15s ease forwards}
-    .sp-name{font:700 44px "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;padding-left:.18em;background:linear-gradient(100deg,#b8964b 30%,#fff4cf 50%,#b8964b 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sp-shine 1.8s linear infinite,sp-up .9s .3s backwards}
-    .sp-tag{font:500 11px Poppins,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#a39a87;text-align:center;padding:0 16px;animation:sp-up .9s .6s backwards}
-    .sp-bar{width:180px;height:2px;background:#cdb06a26;overflow:hidden}
-    .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6f2e,#f7e7b5);transform-origin:left;animation:sp-fill 1.8s cubic-bezier(.6,0,.2,1) forwards}
-    @keyframes sp-spin{to{rotate:1turn}}
-    @keyframes sp-draw{to{stroke-dashoffset:0}}
-    @keyframes sp-shine{from{background-position:100% 0}to{background-position:-100% 0}}
-    @keyframes sp-up{from{opacity:0;translate:0 14px}}
-    @keyframes sp-fill{from{transform:scaleX(0)}}
-    @keyframes sp-safe{to{visibility:hidden}}
-    @media (prefers-reduced-motion:reduce){#splash *,#splash *::before{animation:none!important}.sp-ring path{stroke-dashoffset:0}}
-    @media print{#splash{display:none}}
-  </style>
 </head>
 <body>
-  <div id="splash" aria-hidden="true">
-    <div class="sp-ring"><svg viewBox="0 0 24 24"><path d="M18 7V4H6l7 8-7 8h12v-3"/></svg></div>
-    <div class="sp-name">RevCal</div>
-    <div class="sp-tag">Calculate anything</div>
-    <div class="sp-bar"><i></i></div>
-  </div>
-  <script>
-    (() => {
-      const splash = document.getElementById("splash"), start = Date.now();
-      const hide = () => setTimeout(() => {
-        splash.classList.add("done");
-        setTimeout(() => splash.remove(), 800);
-      }, Math.max(0, 1900 - (Date.now() - start)));
-      document.addEventListener("DOMContentLoaded", hide);
-    })();
-  </script>
   <!-- Lapisan dekoratif latar belakang aplikasi -->
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
@@ -253,5 +217,6 @@
   <script src="js/serbaguna-ai.js"></script>
   <script src="js/serbaguna.js"></script>
   <script src="js/pwa.js"></script>
+<script src="js/notif.js"></script>
 </body>
 </html>
