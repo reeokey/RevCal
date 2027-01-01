@@ -25,7 +25,7 @@
 // ============================================
 
 // Ganti dengan URL Worker Cloudflare milikmu.
-const SG_ENDPOINT = "https://NAMA-WORKER.NAMA-AKUN.workers.dev";
+const SG_ENDPOINT ="https://proud-scene-75e8.revaldireyy1738.workers.dev/";
 
 // Request timeout: 60 seconds.
 const SG_TIMEOUT = 60000;
